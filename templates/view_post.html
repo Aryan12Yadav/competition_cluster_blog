@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ post.title }} - Simple Flask Blog</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>{{ post.title }}</h1>
+      <nav>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="meta">Post ID: {{ post.id }}</p>
+      <div class="content">
+        <p>{{ post.content | e }}</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>Simple Flask Blog</p>
+    </footer>
+  </div>
+</body>
+</html>

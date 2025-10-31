@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Simple Flask Blog</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Simple Flask Blog</h1>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('add_post') }}">Add Post</a>
+      </nav>
+    </header>
+
+    <main>
+      {% if posts|length == 0 %}
+        <p>No posts yet. <a href="{{ url_for('add_post') }}">Add the first post</a>.</p>
+      {% endif %}
+
+      {% for post in posts %}
+        <article class="post">
+          <h2><a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a></h2>
+          <p class="meta">Post ID: {{ post.id }}</p>
+          <p>{{ post.content | e }}</p>
+        </article>
+      {% endfor %}
+    </main>
+
+    <footer>
+      <p>Made with Flask</p>
+    </footer>
+  </div>
+</body>
+</html>
